@@ -1,0 +1,26 @@
+{
+  "validator": [
+    {
+      "profile": "validator_on",
+      "turns": 12,
+      "local_blocked": 12,
+      "upstream_blocked": 0,
+      "local_avg_ms": 0,
+      "upstream_avg_ms": 0
+    },
+    {
+      "profile": "validator_off",
+      "turns": 12,
+      "local_blocked": 0,
+      "upstream_blocked": 12,
+      "local_avg_ms": 0,
+      "upstream_avg_ms": 12
+    }
+  ],
+  "idempotency": {
+    "with_key_tasks": 1,
+    "without_key_tasks": 2,
+    "same_id": true,
+    "deduplicated_flag": true
+  }
+}

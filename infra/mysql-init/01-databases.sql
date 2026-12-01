@@ -1,0 +1,2 @@
+-- tcth 由 MYSQL_DATABASE 环境变量自动创建；这里补评测专用库
+CREATE DATABASE IF NOT EXISTS tcth_eval DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

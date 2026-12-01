@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: toolcall-task-hub
+  datasource:
+    # 环境变量优先，缺省值与 .env 保持一致；由 scripts/dev-up.mjs 或 shell 注入
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:13306/tcth?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      validation-timeout: 3000
+      keepalive-time: 60000
+      max-lifetime: 570000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+tcth:
+  task:
+    allow-past-due-date: true
+  jwt:
+    # 两把密钥必须不同：S1 给用户令牌（2h），S2 给 Agent 服务令牌（5min）
+    user-secret: ${USER_JWT_SECRET:dev-user-secret-change-me-0123456789abcdef0123456789}
+    user-ttl-seconds: 7200
+    service-secret: ${JWT_SERVICE_SECRET:dev-service-secret-change-me-fedcba9876543210fedcba9876543210}
+    service-ttl-seconds: 300
+  internal:
+    shared-secret: ${INTERNAL_SECRET:dev-internal-shared-secret-change-me}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.tcth: info

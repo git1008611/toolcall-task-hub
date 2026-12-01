@@ -1,0 +1,78 @@
+# ============================================================
+# ToolCall Task Hub · Git 忽略规则
+# 原则：凡是「能重新生成」「只属于本机」「含凭据/本机路径」的，都不入库
+# 注意：Git 不支持行内注释，注释必须独占一行
+# ============================================================
+
+# ---------- 构建产物（一条命令就能重建） ----------
+# target/ = Maven 构建目录（含 37MB 的 jar）；dist/ = Vite 打包产物
+target/
+dist/
+build/
+out/
+*.class
+*.war
+*.ear
+*.jar.original
+
+# ---------- 依赖与缓存 ----------
+# node_modules/ 137MB；.npm-cache/ 131MB；其余都是可重建缓存
+node_modules/
+.npm-cache/
+frontend/.npm-cache/
+frontend/.vite/
+.vite/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+.nyc_output/
+.eslintcache
+*.tsbuildinfo
+
+# ---------- 本地环境与凭据（绝不能入库） ----------
+# .env 里有 LLM key、三个 JWT/共享密钥和数据库口令
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.jks
+secrets.*
+.tmp-token
+
+# ---------- 本机运行痕迹 ----------
+# .edge-profile/ = 无头浏览器临时配置（463MB）；.deepseek-harness/ = 助手记忆
+.edge-profile/
+.deepseek-harness/
+
+# ---------- 交接文档与截图 ----------
+# handoff/ 含本机绝对路径与运行记录；docs/shots/ 是 E2E 自动重拍的截图（7.9MB）
+# 本地保留、入库排除；确需公开时用 git add -f 单独加
+handoff/
+docs/shots/
+
+# ---------- 编辑器与系统 ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 杂项 ----------
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Windows 保留设备名：stat("CON") 会解析成控制台设备，git 会把 CON 误报成未跟踪文件
+CON
+PRN
+AUX
+NUL
