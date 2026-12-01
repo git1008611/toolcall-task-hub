@@ -176,7 +176,7 @@ UPDATE task SET status = ?, version = version + 1, closed_at = IF(? = 'CLOSED', 
 ## 仓库约定（.gitignore）
 
 - `handoff/`、`docs/shots/` **只在本地保留**：前者含本机绝对路径与交接记录，后者是 E2E 自动重拍的原始截图（`node scripts/e2e-frontend.mjs` 会重新写到 `docs/shots/`）。
-  README 里用的图片在 `docs/images/`（压缩后约 1.4MB，会入库）。
+  README 里用的图片在 `docs/images/`（压缩后约 1.6MB，会入库）。
 - `.env` 不入库（LLM key 与三个 JWT/共享密钥都在里面），请从 `.env.example` 复制一份再改。
 - `target/`、`node_modules/`、`dist/`、`__pycache__/` 等均为可重建产物，不入库。
 

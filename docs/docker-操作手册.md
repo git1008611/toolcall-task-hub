@@ -181,7 +181,7 @@ docker exec -i tcth-mysql mysql -uroot -proot --default-character-set=utf8mb4 tc
 | 容器 Exited / 引擎空闲后失联 | Docker Desktop 的 Resource Saver 休眠：`Settings → Resources → Resource Saver` 关掉，或 `docker desktop restart` |
 | 13306 连不上但容器 healthy | 端口转发异常：`docker compose restart mysql`；仍不行重启 Docker Desktop |
 | 健康检查一直 `starting` | MySQL 首次初始化数据卷需要 20–30 秒，等 `healthy` 再起后端 |
-| `port is already allocated` | 13306/6380 被占：`netstat -ano | findstr :13306` 找 PID 处理 |
+| `port is already allocated` | 13306/6380 被占：`netstat -ano \| findstr :13306` 找 PID 处理 |
 | WSL 报错 | Docker Desktop → Troubleshoot → Restart；确认 BIOS 虚拟化与 WSL2 已启用 |
 
 ## 9. 提醒
